@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kingston Du, app design</title>
+<meta name="description" content="Screens and design notes from Blind Drop and du vide, two iPhone apps by Kingston Du.">
+<meta property="og:title" content="Kingston Du, app design">
+<meta property="og:description" content="Screens and design notes from two iPhone apps, Blind Drop and du vide.">
+<style>
+@font-face{font-family:Bricolage;src:url(bricolage.ttf);font-weight:200 800;font-display:swap}
+:root{--paper:#EFF1F5;--ink:#14161A;--dim:#454B55;--wash:#F6EAD6;--amber:#8A5205;--blue:#2233C4;--night:#0A1228;--glow:#4FC7E8;--gap:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 Bricolage,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+img{display:block;width:100%;height:auto;border-radius:11.5% / 5.3%}
+h1,h2{font-weight:750;letter-spacing:-.035em;line-height:1}
+h3{font-weight:700;font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:var(--gap)}
+.intro{padding-block:clamp(48px,8vw,104px)}
+.intro h1{font-size:clamp(52px,10vw,124px)}
+.intro p{max-width:34em;margin-top:24px;font-size:20px}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.half{padding:clamp(36px,5vw,72px) var(--gap) 0;display:grid;justify-items:center;gap:36px;overflow:hidden}
+.half div{max-width:330px;width:100%}
+.half p{margin-top:8px}
+.half img{width:min(330px,100%);margin-bottom:clamp(36px,5vw,72px)}
+.sealed{background:var(--wash);color:var(--amber)}
+.open{background:var(--blue);color:#fff}
+.sealed h3,.open h3{font-size:clamp(34px,4.4vw,54px);letter-spacing:-.03em}
+.notes{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(36px,6vw,88px);align-items:center;padding-block:clamp(56px,8vw,112px)}
+.text>*+h3{margin-top:32px}
+.text h3+p{margin-top:6px}
+.text p{max-width:33em}
+.plain{background:#fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px)}
+.cap{grid-column:1/-1;font-size:15px;color:var(--dim)}
+.title{padding-bottom:clamp(32px,5vw,56px)}
+.title h2{font-size:clamp(44px,7vw,84px)}
+.title p{max-width:34em;margin-top:18px}
+.night{background:var(--night);color:#EAF0FA;padding-block:clamp(64px,9vw,128px)}
+.night h2,.night h3{font-family:ui-serif,"New York",Charter,Georgia,serif;font-weight:500;letter-spacing:-.02em}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3vw,44px);max-width:960px}
+.themes{margin-top:clamp(56px,8vw,104px)}
+.themes p{max-width:34em;margin-top:8px}
+.themes ul{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(8,1fr);border-radius:18px;overflow:hidden}
+.themes li{background:var(--s);color:var(--t,#EAF0FA);height:220px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;line-height:1.2}
+.themes li::before{content:"";width:44px;height:44px;border-radius:50%;background:var(--a)}
+.themes .credit{margin-top:40px}
+footer{padding-block:clamp(48px,7vw,88px)}
+footer p{max-width:34em}
+footer p+p{margin-top:14px}
+@media(max-width:760px){
+ body{font-size:17px}
+ .split,.notes{grid-template-columns:1fr}
+ .half img,.half div{width:min(290px,84%)}
+ .three{grid-template-columns:repeat(3,68%);overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--gap)*-1);padding-inline:var(--gap)}
+ .three img{scroll-snap-align:center}
+ .themes ul{grid-template-columns:repeat(4,1fr)}
+ .themes li{height:132px;padding:12px}
+ .themes li::before{width:34px;height:34px}
+}
+</style>
+</head>
+<body>
+<header class="wrap intro">
+<h1>Kingston Du</h1>
+<p>I'm a freshman at the University of Washington, and I design and build iPhone apps. This page has two of them, <a href="#blind-drop">Blind Drop</a> and <a href="#du-vide">du vide</a>, with some notes on why they look the way they do.</p>
+</header>
+
+<main>
+<section id="blind-drop">
+<div class="wrap title">
+<h2>Blind Drop</h2>
+<p>Blind Drop is a daily game for friend groups. Everyone picks one song in secret during the day, and at 8 PM the whole group guesses who picked what. It's on TestFlight, and it passed 100 players in November 2026.</p>
+</div>
+<div class="split">
+<div class="half sealed">
+<div><h3>Sealed</h3><p>During the day the songs are hidden, and the app is amber.</p></div>
+<img src="img/sealed.webp" width="554" height="1200" alt="Blind Drop during the day: a sealed amber card over your song, with a countdown to the reveal">
+</div>
+<div class="half open">
+<div><h3>Revealed</h3><p>Once the songs are out, everything that was amber turns blue.</p></div>
+<img src="img/answers.webp" width="554" height="1200" alt="Blind Drop at night: the answers, showing who dropped each song in blue">
+</div>
+</div>
+<div class="plain"><div class="wrap notes">
+<div class="text">
+<h3>Color tells you where the round is</h3>
+<p>I only use amber for hidden songs and blue for revealed ones, so you can open the app and know right away whether it's time to pick or time to guess. Red is saved for errors, and a wrong guess just gets a gray line through it.</p>
+<h3>One thing to do on each screen</h3>
+<p>Guessing happens one song at a time, with the names as big buttons under the album art. The rest of the screen stays quiet so the artwork and the song number stand out.</p>
+<h3>A fairer leaderboard</h3>
+<p>One perfect night used to be enough for a new player to pass someone who had been right 62% of the time. Now the leaderboard counts correct guesses over the last 14 rounds, so playing regularly matters.</p>
+</div>
+<div class="pair">
+<img src="img/guess.webp" width="554" height="1200" loading="lazy" alt="Guessing screen: song 2 of 8 with four names to choose from">
+<img src="img/record.webp" width="554" height="1200" loading="lazy" alt="The Record: a list of every song the group has dropped">
+<p class="cap">The guessing screen, and a list of every song the group has played. The plain squares are where album art goes.</p>
+</div>
+</div></div>
+</section>
+
+<section id="du-vide" class="night">
+<div class="wrap">
+<div class="title">
+<h2>du vide</h2>
+<p>du vide is an app blocker for iPhone. Most app blockers feel like a settings page, and I wanted starting a focus session to feel more like going somewhere else. When you start one, the whole screen changes and a stopwatch counts up until you come back.</p>
+</div>
+<div class="three" tabindex="0" role="group" aria-label="du vide screens">
+<img src="img/porcelain.webp" width="552" height="1200" loading="lazy" alt="Home screen in the light Porcelain theme, with a round start button">
+<img src="img/bluehour.webp" width="552" height="1200" loading="lazy" alt="Home screen in the Blue Hour theme, with the words leave the noise">
+<img src="img/session.webp" width="552" height="1200" loading="lazy" alt="A running session with a stopwatch at 1:47:34">
+</div>
+<div class="themes">
+<h3>Eight themes</h3>
+<p>You can give each profile its own theme, so studying and going to the gym don't look the same. Every theme has its own colors, animation, and clock, but the controls stay the same.</p>
+<ul>
+<li style="--s:#0F1A38;--a:#4FC7E8">Blue Hour</li>
+<li style="--s:#0F1522;--a:#F5B76B">Horizon</li>
+<li style="--s:#EDEEF1;--a:#4A7CC0;--t:#14161A">Porcelain</li>
+<li style="--s:#060B12;--a:#72B3DD">Aura</li>
+<li style="--s:#14161A;--a:#7FB4DE">Aperture</li>
+<li style="--s:#090C0A;--a:#A9C46B">Field Glass</li>
+<li style="--s:#0F1424;--a:#3A5BE0">Cobalt</li>
+<li style="--s:#141312;--a:#E03A24">Redline</li>
+</ul>
+<p class="credit">The app blocking itself comes from <a href="https://github.com/awaseem/foqos">foqos</a>, an open source project by Ali Waseem. I designed the interface and the themes on top of it.</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="wrap">
+<p>I build with AI coding agents. I write the specs, make the design decisions, and review and debug the code.</p>
+<p>The code for <a href="https://github.com/kingston-du/blind-drop">Blind Drop</a> and <a href="https://github.com/kingston-du/duvide">du vide</a> is on GitHub, and you can reach me on <a href="https://www.linkedin.com/in/kingston-du-49b9a7411">LinkedIn</a>.</p>
+</footer>
+</body>
+</html>
